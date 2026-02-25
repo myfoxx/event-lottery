@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volunteers Closing Party — Estrazione Premi</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap');
+
+  :root {
+    --blue:       #0057A8;
+    --gold:       #D4A843;
+    --gold-light: #F0CC6E;
+    --snow:       #F5F8FF;
+    --ice:        #C8DCF5;
+    --bg:         #020C1B;
+    --surface:    #051628;
+    --surface2:   #0A2240;
+    --text:       #EDF3FF;
+    --muted:      #5A7FA8;
+    --green:      #00C96B;
+    --red:        #E84040;
+    --r1: #0085C7;
+    --r2: #F4C300;
+    --r3: #888888;
+    --r4: #DF0024;
+    --r5: #009F6B;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bg-glow {
+    position: fixed; top:-200px; left:50%; transform:translateX(-50%);
+    width:900px; height:600px;
+    background: radial-gradient(ellipse, rgba(0,87,168,0.18) 0%, transparent 70%);
+    pointer-events: none; z-index:0;
+  }
+
+  /* ═══════════════════════════════════════
+     INTRO OVERLAY
+  ═══════════════════════════════════════ */
+  #intro-overlay {
+    position: fixed; inset:0; z-index:200;
+    background: var(--bg);
+    display: flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap: 48px;
+  }
+
+  .intro-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+    background: linear-gradient(160deg, var(--snow) 20%, var(--gold-light) 60%, var(--gold) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    opacity: 0;
+    animation: fadeUp 0.4s 0.1s ease both;
+  }
+
+  .intro-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 0.4s 0.2s ease both;
+    margin-top: -16px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* Five rings intro */
+  .intro-rings {
+    display: flex; gap: 0; align-items: center;
+    height: 120px;
+  }
+
+  .intro-ring {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    border: 10px solid;
+    opacity: 0;
+    transform: scale(0.3) translateY(-40px);
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.34,1.56,0.64,1);
+    margin: 0 -14px;
+  }
+
+  .intro-ring:nth-child(even) { margin-top: 50px; }
+
+  .intro-ring.visible { opacity: 1; transform: scale(1) translateY(0); }
+  .intro-ring.explode {
+    animation: ringExplode 0.5s ease forwards;
+  }
+
+  @keyframes ringExplode {
+    0%   { transform: scale(1); opacity: 1; }
+    60%  { transform: scale(1.6); opacity: 0.6; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+
+  #intro-overlay.fade-out {
+    animation: fadeOverlay 0.5s ease forwards;
+  }
+  @keyframes fadeOverlay {
+    to { opacity:0; pointer-events:none; }
+  }
+
+  /* ═══════════════════════════════════════
+     SETUP SCREEN
+  ═══════════════════════════════════════ */
+  #setup-screen {
+    position:relative; z-index:10;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    min-height:100vh; padding:40px; gap:28px;
+  }
+
+  .setup-logo { display:flex; flex-direction:column; align-items:center; gap:4px; }
+
+  .setup-logo .eyebrow {
+    font-family:'Barlow Condensed',sans-serif; font-size:0.8rem;
+    letter-spacing:0.25em; text-transform:uppercase; color:var(--blue); font-weight:600;
+  }
+
+  .setup-logo h1 {
+    font-family:'Bebas Neue',sans-serif; font-size:4.5rem;
+    letter-spacing:0.06em; line-height:0.9; text-align:center;
+    background: linear-gradient(160deg, var(--snow) 20%, var(--gold-light) 60%, var(--gold) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+
+  .setup-logo .subtitle {
+    font-size:0.85rem; color:var(--muted); letter-spacing:0.12em; text-transform:uppercase;
+  }
+
+  .mini-rings { display:flex; gap:4px; margin-top:8px; }
+  .mini-ring  { width:18px; height:18px; border-radius:50%; border:3px solid; opacity:0.85; }
+
+  .setup-card {
+    background:var(--surface); border:1px solid rgba(0,87,168,0.3);
+    border-radius:16px; padding:32px; width:100%; max-width:600px;
+    display:flex; flex-direction:column; gap:18px; position:relative; z-index:1;
+  }
+
+  .setup-card h2 {
+    font-family:'Barlow Condensed',sans-serif; font-size:1.3rem;
+    font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--ice);
+  }
+
+  label {
+    display:block; font-size:0.75rem; color:var(--muted); margin-bottom:5px;
+    letter-spacing:0.08em; text-transform:uppercase; font-weight:500;
+  }
+
+  input[type="text"], input[type="number"], input[type="file"] {
+    width:100%; background:var(--surface2); border:1px solid rgba(0,87,168,0.3);
+    border-radius:8px; padding:11px 14px; color:var(--text);
+    font-family:'Barlow',sans-serif; font-size:0.95rem; outline:none; transition:border-color 0.2s;
+  }
+
+  input:focus { border-color:var(--blue); }
+  input[type="file"] { padding:9px; cursor:pointer; }
+  input[type="file"]::file-selector-button {
+    background:var(--surface2); color:var(--gold); border:1px solid rgba(212,168,67,0.4);
+    border-radius:6px; padding:5px 12px; cursor:pointer;
+    font-family:'Barlow',sans-serif; font-size:0.8rem; margin-right:10px;
+  }
+
+  .row-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+  .btn-start {
+    background: linear-gradient(135deg, var(--blue), #0078E8);
+    color:#fff; border:none; border-radius:10px; padding:15px 32px;
+    font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:0.1em;
+    cursor:pointer; transition:transform 0.15s, box-shadow 0.15s;
+    width:100%; position:relative; overflow:hidden;
+  }
+  .btn-start::before {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    opacity:0; transition:opacity 0.3s;
+  }
+  .btn-start:hover::before { opacity:1; }
+  .btn-start:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(0,87,168,0.4); color:#001E3C; }
+  .btn-start span  { position:relative; z-index:1; }
+  .btn-start:disabled { opacity:0.35; cursor:not-allowed; transform:none; }
+
+  #setup-status { font-size:0.85rem; color:var(--muted); text-align:center; min-height:1.2em; }
+  #setup-status.ok  { color:var(--green); }
+  #setup-status.err { color:var(--red); }
+
+  .exclusion-box {
+    background: rgba(212,168,67,0.06);
+    border: 1px solid rgba(212,168,67,0.2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .exclusion-box .ex-header {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .exclusion-box .ex-dot { width:7px; height:7px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+  #excl-status { font-size:0.8rem; color:var(--muted); min-height:1em; }
+  #excl-status.ok { color:var(--gold); }
+
+  .btn-export {
+    margin: 10px 14px 4px;
+    background: transparent; border: 1px solid rgba(212,168,67,0.3);
+    color: var(--gold); border-radius: 7px; padding: 7px 14px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s; width: calc(100% - 28px);
+  }
+  .btn-export:hover { background: rgba(212,168,67,0.1); }
+
+  /* ═══════════════════════════════════════
+     APP LAYOUT
+  ═══════════════════════════════════════ */
+  #app { display:none; height:100vh; flex-direction:column; position:relative; z-index:1; }
+
+  /* TOP BAR */
+  .top-bar {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 28px; background:var(--surface);
+    border-bottom:1px solid rgba(0,87,168,0.25); flex-shrink:0;
+  }
+
+  .top-left { display:flex; flex-direction:column; }
+  .top-eyebrow { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--blue); font-weight:600; }
+  .top-event   { font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:0.06em; color:var(--snow); line-height:1; }
+
+  .top-right { display:flex; align-items:center; gap:20px; }
+
+  .top-stats { display:flex; gap:24px; align-items:center; }
+
+  .stat-box { text-align:center; padding:6px 16px; border-left:2px solid rgba(0,87,168,0.3); }
+  .stat-val  { font-family:'Bebas Neue',sans-serif; font-size:2rem; line-height:1; color:var(--gold-light); }
+  .stat-lbl  { font-size:0.6rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); }
+
+  /* PAUSE BUTTON */
+  .btn-pause {
+    background: var(--surface2);
+    border: 1px solid rgba(0,87,168,0.4);
+    color: var(--ice);
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    flex-shrink: 0;
+  }
+  .btn-pause:hover { background: rgba(0,87,168,0.3); border-color: var(--blue); }
+  .btn-pause.paused { border-color: var(--gold); color: var(--gold); }
+
+  /* APP BODY */
+  .app-body { flex:1; display:flex; overflow:hidden; }
+
+  /* ═══════════════════════════════════════
+     STAGE
+  ═══════════════════════════════════════ */
+  .stage {
+    flex:1; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    padding:32px; position:relative; overflow:hidden;
+  }
+
+  .stage-bg {
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0,87,168,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 80% 80%, rgba(212,168,67,0.05) 0%, transparent 60%);
+    pointer-events:none;
+  }
+
+  .stage-rings {
+    position:absolute; bottom:40px; right:40px;
+    display:flex; gap:6px; opacity:0.07; pointer-events:none;
+  }
+  .stage-ring { width:90px; height:90px; border-radius:50%; border:8px solid; margin-top:45px; }
+  .stage-ring:nth-child(even) { margin-top:0; }
+
+  /* SPOTLIGHT OVERLAY */
+  #spotlight {
+    position: absolute; inset:0;
+    background: radial-gradient(circle 340px at 50% 46%, transparent 0%, rgba(2,12,27,0.82) 100%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 0.6s ease;
+  }
+  #spotlight.active { opacity: 1; }
+
+  /* ═══════════════════════════════════════
+     COUNTDOWN
+  ═══════════════════════════════════════ */
+  #countdown-section {
+    display:flex; flex-direction:column; align-items:center; gap:18px; z-index:1;
+  }
+
+  .next-label {
+    font-family:'Barlow Condensed',sans-serif; font-size:0.8rem;
+    letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); font-weight:600;
+  }
+
+  #countdown-display {
+    font-family:'Bebas Neue',sans-serif; font-size:10rem; line-height:0.9;
+    color:var(--snow); letter-spacing:0.04em;
+    text-shadow: 0 0 120px rgba(0,87,168,0.4), 0 0 40px rgba(0,87,168,0.2);
+    transition: color 0.3s;
+  }
+
+  #countdown-display.urgent {
+    color: var(--gold-light);
+    text-shadow: 0 0 80px rgba(212,168,67,0.5);
+  }
+
+  .prize-badge {
+    display:flex; align-items:center; gap:8px;
+    background:rgba(0,87,168,0.2); border:1px solid rgba(0,87,168,0.4);
+    border-radius:100px; padding:8px 20px;
+  }
+  .prize-badge .dot {
+    width:8px; height:8px; border-radius:50%; background:var(--gold);
+    animation:blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+  .prize-badge span {
+    font-family:'Barlow Condensed',sans-serif; font-size:0.95rem;
+    letter-spacing:0.08em; color:var(--ice); font-weight:600; text-transform:uppercase;
+  }
+  .extraction-counter {
+    font-size:0.75rem; color:var(--muted); letter-spacing:0.12em;
+    text-transform:uppercase; font-family:'Barlow Condensed',sans-serif;
+  }
+
+  /* ═══════════════════════════════════════
+     OLYMPIC RING COUNTDOWN (last 5 sec)
+  ═══════════════════════════════════════ */
+  #ring-countdown {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    z-index: 3;
+  }
+
+  .ring-cd-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--muted); font-weight: 600;
+  }
+
+  .ring-cd-row {
+    display: flex;
+    gap: 0;
+    align-items: center;
+    height: 160px;
+  }
+
+  .ring-cd-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 0 -18px;
+  }
+
+  .ring-cd-item:nth-child(even) { margin-top: 70px; }
+
+  .ring-cd-circle {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    border: 12px solid;
+    display: flex; align-items:center; justify-content:center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    transition: transform 0.15s ease, opacity 0.3s ease;
+    position: relative;
+  }
+
+  .ring-cd-circle .ring-num {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--snow);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  }
+
+  /* ring active = big pulse */
+  .ring-cd-circle.active {
+    animation: ringPop 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+
+  @keyframes ringPop {
+    from { transform: scale(0.5); opacity: 0.3; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+
+  .ring-cd-circle.done {
+    opacity: 0.18;
+    transform: scale(0.85);
+  }
+
+  /* ═══════════════════════════════════════
+     DRAWING
+  ═══════════════════════════════════════ */
+  #drawing-section {
+    display:none; flex-direction:column; align-items:center; gap:20px; z-index:1; width:100%;
+  }
+  .drawing-label {
+    font-family:'Barlow Condensed',sans-serif; font-size:1rem; letter-spacing:0.2em;
+    text-transform:uppercase; color:var(--blue); font-weight:600;
+    animation:labelFlick 0.6s ease-in-out infinite alternate;
+  }
+  @keyframes labelFlick { from{opacity:0.4} to{opacity:1} }
+  #name-reel {
+    font-family:'Bebas Neue',sans-serif; font-size:6.5rem; line-height:1;
+    letter-spacing:0.04em; text-align:center; color:var(--snow); min-height:1.1em;
+  }
+
+  /* ═══════════════════════════════════════
+     WINNER
+  ═══════════════════════════════════════ */
+  #winner-section {
+    display:none; flex-direction:column; align-items:center; gap:22px; z-index:3; text-align:center;
+  }
+  .winner-top-label {
+    font-family:'Barlow Condensed',sans-serif; font-size:0.85rem; letter-spacing:0.25em;
+    text-transform:uppercase; color:var(--muted); font-weight:600;
+  }
+  .winner-prize-name {
+    font-family:'Barlow Condensed',sans-serif; font-size:1.1rem; letter-spacing:0.15em;
+    text-transform:uppercase; color:var(--gold); font-weight:600;
+  }
+  #winner-name {
+    font-family:'Bebas Neue',sans-serif; font-size:7.5rem; line-height:0.95; letter-spacing:0.03em;
+    background: linear-gradient(160deg, var(--snow) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    animation: winnerIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes winnerIn {
+    from { opacity:0; transform:scale(0.6) translateY(20px); }
+    to   { opacity:1; transform:scale(1)   translateY(0); }
+  }
+
+  .action-buttons { display:flex; gap:16px; margin-top:4px; }
+
+  .btn-present {
+    background:var(--green); color:#001E3C; border:none; border-radius:10px;
+    padding:16px 48px; font-family:'Bebas Neue',sans-serif; font-size:1.8rem;
+    letter-spacing:0.08em; cursor:pointer; transition:transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-present:hover { transform:translateY(-3px); box-shadow:0 10px 36px rgba(0,201,107,0.4); }
+
+  .btn-absent {
+    background:transparent; color:var(--red); border:2px solid var(--red);
+    border-radius:10px; padding:16px 48px; font-family:'Bebas Neue',sans-serif;
+    font-size:1.8rem; letter-spacing:0.08em; cursor:pointer; transition:transform 0.15s, background 0.15s;
+  }
+  .btn-absent:hover { background:rgba(232,64,64,0.1); transform:translateY(-3px); }
+
+  /* ═══════════════════════════════════════
+     DONE
+  ═══════════════════════════════════════ */
+  #done-section {
+    display:none; flex-direction:column; align-items:center; gap:20px; z-index:1; text-align:center;
+  }
+  #done-section h2 {
+    font-family:'Bebas Neue',sans-serif; font-size:5rem; letter-spacing:0.06em;
+    background:linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+  #done-section p { color:var(--muted); font-size:1rem; }
+
+  /* PROGRESS */
+  .progress-bar-wrap { position:absolute; bottom:0; left:0; right:0; height:4px; background:rgba(0,87,168,0.15); }
+  #progress-bar { height:100%; background:linear-gradient(90deg, var(--blue), var(--gold)); transition:width 1s linear; width:0%; }
+
+  /* ═══════════════════════════════════════
+     SIDE PANEL
+  ═══════════════════════════════════════ */
+  .side-panel {
+    width:280px; background:var(--surface); border-left:1px solid rgba(0,87,168,0.2);
+    display:flex; flex-direction:column; flex-shrink:0; overflow:hidden;
+  }
+  .side-header {
+    padding:14px 18px; border-bottom:1px solid rgba(0,87,168,0.2);
+    display:flex; align-items:center; justify-content:space-between; flex-shrink:0;
+  }
+  .side-header h3 {
+    font-family:'Barlow Condensed',sans-serif; font-size:0.85rem; font-weight:700;
+    letter-spacing:0.15em; text-transform:uppercase; color:var(--muted);
+  }
+  .side-header .count-badge {
+    background:rgba(0,87,168,0.3); color:var(--ice); border-radius:100px;
+    padding:2px 10px; font-size:0.75rem; font-family:'Barlow Condensed',sans-serif; font-weight:700;
+  }
+  .side-empty { padding:28px 18px; color:var(--muted); font-size:0.85rem; font-style:italic; text-align:center; }
+  #winners-list { flex:1; overflow-y:auto; padding:8px 0; }
+  #winners-list::-webkit-scrollbar { width:4px; }
+  #winners-list::-webkit-scrollbar-track { background:transparent; }
+  #winners-list::-webkit-scrollbar-thumb { background:rgba(0,87,168,0.4); border-radius:2px; }
+  .winner-row {
+    display:flex; align-items:center; gap:10px; padding:9px 18px;
+    border-bottom:1px solid rgba(0,87,168,0.1);
+    animation:rowIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes rowIn { from{opacity:0;transform:translateX(16px)} to{opacity:1;transform:translateX(0)} }
+  .winner-num  { font-family:'Bebas Neue',sans-serif; font-size:1.1rem; color:var(--gold); min-width:28px; line-height:1; }
+  .winner-info { flex:1; min-width:0; }
+  .winner-row-name {
+    font-family:'Barlow Condensed',sans-serif; font-size:0.95rem; font-weight:600;
+    color:var(--snow); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:0.02em;
+  }
+  .winner-row-time { font-size:0.7rem; color:var(--muted); }
+
+  /* ═══════════════════════════════════════
+     TOAST & CONFETTI
+  ═══════════════════════════════════════ */
+  #toast {
+    position:fixed; bottom:24px; left:50%;
+    transform:translateX(-50%) translateY(16px);
+    background:var(--surface2); border:1px solid rgba(0,87,168,0.4); border-radius:10px;
+    padding:10px 24px; font-size:0.85rem; color:var(--ice);
+    opacity:0; transition:opacity 0.3s, transform 0.3s;
+    pointer-events:none; white-space:nowrap; z-index:100;
+  }
+  #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+  .confetti-piece {
+    position:fixed; top:-12px; border-radius:50%;
+    background:transparent;
+    animation:confettiFall linear forwards; pointer-events:none; z-index:999;
+  }
+  @keyframes confettiFall { to{transform:translateY(110vh) rotate(720deg); opacity:0;} }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     RINGS TRANSITION OVERLAY (between extractions)
+═══════════════════════════════════════════════════ -->
+<div id="intro-overlay" style="display:none;">
+  <div class="intro-title" id="intro-extraction-label">Estrazione 1 di 60</div>
+  <div class="intro-sub" id="intro-prize-label">Spilla Ufficiale</div>
+  <div class="intro-rings">
+    <div class="intro-ring" style="border-color:var(--r1);" data-i="0"></div>
+    <div class="intro-ring" style="border-color:var(--r2);" data-i="1"></div>
+    <div class="intro-ring" style="border-color:var(--r3);" data-i="2"></div>
+    <div class="intro-ring" style="border-color:var(--r4);" data-i="3"></div>
+    <div class="intro-ring" style="border-color:var(--r5);" data-i="4"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     SETUP SCREEN
+═══════════════════════════════════════════════════ -->
+<div id="setup-screen">
+  <div class="setup-logo">
+    <span class="eyebrow">Milano Cortina 2026</span>
+    <h1>Volunteers<br>Closing Party</h1>
+    <span class="subtitle">Sistema Estrazione Premi</span>
+    <div class="mini-rings">
+      <div class="mini-ring" style="border-color:#0085C7;"></div>
+      <div class="mini-ring" style="border-color:#F4C300;"></div>
+      <div class="mini-ring" style="border-color:#333;"></div>
+      <div class="mini-ring" style="border-color:#DF0024;"></div>
+      <div class="mini-ring" style="border-color:#009F6B;"></div>
+    </div>
+  </div>
+
+  <div class="setup-card">
+    <h2>Configurazione</h2>
+    <div>
+      <label>Nome Evento</label>
+      <input type="text" id="event-name" value="Volunteers Closing Party">
+    </div>
+    <div>
+      <label>Descrizione Premio</label>
+      <input type="text" id="prize-name" value="Spilla Ufficiale Milano Cortina 2026">
+    </div>
+    <div class="row-2">
+      <div><label>Premi Totali</label><input type="number" id="total-prizes" value="60" min="1" max="500"></div>
+      <div><label>Durata Evento (minuti)</label><input type="number" id="duration-min" value="180" min="10" max="600"></div>
+    </div>
+    <div>
+      <label>File Partecipanti (CSV: nome,cognome)</label>
+      <input type="file" id="csv-file" accept=".csv,.txt">
+    </div>
+
+    <div class="exclusion-box">
+      <div class="ex-header"><div class="ex-dot"></div> Escludi vincitori precedenti (opzionale)</div>
+      <input type="file" id="excl-file" accept=".txt,.csv">
+      <div id="excl-status">Carica il file vincitori.txt di sessioni precedenti</div>
+    </div>
+
+    <div id="setup-status">Carica il file CSV per continuare</div>
+    <button class="btn-start" id="start-btn" disabled><span>AVVIA ESTRAZIONE</span></button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     MAIN APP
+═══════════════════════════════════════════════════ -->
+<div id="app">
+
+  <div class="top-bar">
+    <div class="top-left">
+      <span class="top-eyebrow">Milano Cortina 2026</span>
+      <span class="top-event" id="app-event-name">Volunteers Closing Party</span>
+    </div>
+    <div class="top-right">
+      <div class="top-stats">
+        <div class="stat-box"><div class="stat-val" id="stat-assigned">0</div><div class="stat-lbl">Assegnati</div></div>
+        <div class="stat-box"><div class="stat-val" id="stat-remaining">60</div><div class="stat-lbl">Rimanenti</div></div>
+        <div class="stat-box"><div class="stat-val" id="stat-participants">0</div><div class="stat-lbl">Partecipanti</div></div>
+      </div>
+      <button class="btn-pause" id="btn-pause">⏸ Pausa</button>
+    </div>
+  </div>
+
+  <div class="app-body">
+    <div class="stage">
+      <div class="stage-bg"></div>
+      <div id="spotlight"></div>
+
+      <div class="stage-rings">
+        <div class="stage-ring" style="border-color:#0085C7;"></div>
+        <div class="stage-ring" style="border-color:#F4C300;"></div>
+        <div class="stage-ring" style="border-color:#ccc;"></div>
+        <div class="stage-ring" style="border-color:#DF0024;"></div>
+        <div class="stage-ring" style="border-color:#009F6B;"></div>
+      </div>
+
+      <!-- NORMAL COUNTDOWN -->
+      <div id="countdown-section">
+        <div class="next-label">Prossima estrazione tra</div>
+        <div id="countdown-display">00:00</div>
+        <div class="prize-badge"><div class="dot"></div><span id="prize-tag">Spilla Ufficiale</span></div>
+        <div class="extraction-counter" id="extraction-number">Estrazione 1 di 60</div>
+      </div>
+
+      <!-- RING COUNTDOWN (last 5 sec) -->
+      <div id="ring-countdown">
+        <div class="ring-cd-label">Estrazione tra...</div>
+        <div class="ring-cd-row">
+          <div class="ring-cd-item">
+            <div class="ring-cd-circle" style="border-color:var(--r1);" id="rc-5"><span class="ring-num">5</span></div>
+          </div>
+          <div class="ring-cd-item">
+            <div class="ring-cd-circle" style="border-color:var(--r2);" id="rc-4"><span class="ring-num">4</span></div>
+          </div>
+          <div class="ring-cd-item">
+            <div class="ring-cd-circle" style="border-color:var(--r3);" id="rc-3"><span class="ring-num">3</span></div>
+          </div>
+          <div class="ring-cd-item">
+            <div class="ring-cd-circle" style="border-color:var(--r4);" id="rc-2"><span class="ring-num">2</span></div>
+          </div>
+          <div class="ring-cd-item">
+            <div class="ring-cd-circle" style="border-color:var(--r5);" id="rc-1"><span class="ring-num">1</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRAWING -->
+      <div id="drawing-section">
+        <div class="drawing-label">Estrazione in corso</div>
+        <div id="name-reel">—</div>
+      </div>
+
+      <!-- WINNER -->
+      <div id="winner-section">
+        <div class="winner-top-label">Vince</div>
+        <div class="winner-prize-name" id="winner-prize-label">Spilla Ufficiale</div>
+        <div id="winner-name">Nome Cognome</div>
+        <div class="action-buttons">
+          <button class="btn-present" id="btn-present">PRESENTE</button>
+          <button class="btn-absent"  id="btn-absent">NON PRESENTE</button>
+        </div>
+      </div>
+
+      <!-- DONE -->
+      <div id="done-section">
+        <h2>Tutti i premi assegnati!</h2>
+        <p id="done-stats">60 premi su 60 assegnati</p>
+      </div>
+
+      <div class="progress-bar-wrap"><div id="progress-bar"></div></div>
+    </div>
+
+    <!-- SIDE PANEL -->
+    <div class="side-panel">
+      <div class="side-header">
+        <h3>Vincitori</h3>
+        <span class="count-badge" id="winners-count">0</span>
+      </div>
+      <button class="btn-export" id="btn-export">Esporta vincitori.txt</button>
+      <div id="winners-list">
+        <div class="side-empty" id="log-empty">Nessuna estrazione ancora</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ============================================================
+// AUDIO ENGINE (Web Audio API, no file esterni)
+// ============================================================
+let audioCtx = null;
+
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function playTick(freq = 880, duration = 0.06) {
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value = freq;
+    osc.type = 'sine';
+    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + duration);
+  } catch(e) {}
+}
+
+function playFanfare() {
+  try {
+    const ctx = getAudioCtx();
+    // Simple triumphal arpeggio: C4 E4 G4 C5
+    const notes = [261.63, 329.63, 392.00, 523.25, 659.25];
+    notes.forEach((freq, i) => {
+      const osc  = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.type = 'triangle';
+      osc.frequency.value = freq;
+      const t = ctx.currentTime + i * 0.13;
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(0.22, t + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+      osc.start(t);
+      osc.stop(t + 0.55);
+    });
+  } catch(e) {}
+}
+
+function playRingBell(ringIndex) {
+  // each ring has slightly different pitch
+  const freqs = [523.25, 587.33, 659.25, 783.99, 880.00];
+  try {
+    const ctx = getAudioCtx();
+    const osc  = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = 'sine';
+    osc.frequency.value = freqs[ringIndex] || 660;
+    gain.gain.setValueAtTime(0.25, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + 0.6);
+  } catch(e) {}
+}
+
+// ============================================================
+// STATE
+// ============================================================
+let config = { eventName:'', prizeName:'', totalPrizes:60, durationMin:180 };
+let participants = [];
+let exclusions = new Set(); // nomi da escludere (vincitori sessioni precedenti)
+let pool = [];
+let assignedCount = 0;
+let state = 'COUNTDOWN';
+let currentWinner = null;
+let countdownInterval = null;
+let nextExtractionTime = null;
+let intervalSec = 180;
+let isPaused = false;
+let pausedRemaining = 0;
+
+// ring countdown state
+let ringCountdownActive = false;
+let ringCountdownSec = 5; // which second we're on (5→1)
+let lastRingSecShown = -1;
+
+// ============================================================
+// RINGS TRANSITION (called between extractions)
+// ============================================================
+function playRingsTransition(label, subLabel, callback) {
+  const overlay = document.getElementById('intro-overlay');
+  document.getElementById('intro-extraction-label').textContent = label;
+  document.getElementById('intro-prize-label').textContent = subLabel;
+
+  // reset rings
+  const rings = overlay.querySelectorAll('.intro-ring');
+  rings.forEach(r => { r.classList.remove('visible','explode'); });
+
+  overlay.classList.remove('fade-out');
+  overlay.style.display = 'flex';
+  overlay.style.opacity = '1';
+
+  // force reflow so animations restart
+  void overlay.offsetWidth;
+
+  // re-trigger text animations
+  const title = overlay.querySelector('.intro-title');
+  const sub   = overlay.querySelector('.intro-sub');
+  title.style.animation = 'none'; void title.offsetWidth; title.style.animation = '';
+  sub.style.animation   = 'none'; void sub.offsetWidth;   sub.style.animation   = '';
+
+  // appear rings one by one (faster: 200ms apart)
+  rings.forEach((r, i) => {
+    setTimeout(() => {
+      r.classList.add('visible');
+      playRingBell(i);
+    }, 250 + i * 200);
+  });
+
+  // explode and transition to countdown
+  const totalAppear = 250 + 5 * 200 + 150;
+  setTimeout(() => {
+    rings.forEach((r, i) => setTimeout(() => r.classList.add('explode'), i * 50));
+    setTimeout(() => {
+      overlay.classList.add('fade-out');
+      setTimeout(() => {
+        overlay.style.display = 'none';
+        if (callback) callback();
+      }, 450);
+    }, 350);
+  }, totalAppear);
+}
+
+// ============================================================
+// CSV PARSE
+// ============================================================
+function parseCSV(text) {
+  const lines = text.trim().split('\n');
+  const result = [];
+  for (let line of lines) {
+    line = line.trim(); if (!line) continue;
+    const sep = line.includes(';') ? ';' : ',';
+    const parts = line.split(sep).map(p => p.trim().replace(/^"|"$/g, ''));
+    if (parts.length >= 2 && parts[0] && parts[1]) result.push(`${parts[0]} ${parts[1]}`);
+  }
+  return result;
+}
+
+// ============================================================
+// SETUP
+// ============================================================
+document.getElementById('csv-file').addEventListener('change', function(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const parsed = parseCSV(ev.target.result);
+    const st = document.getElementById('setup-status');
+    if (parsed.length === 0) {
+      st.textContent = 'Nessun partecipante trovato. Controlla il formato CSV.';
+      st.className = 'err';
+      document.getElementById('start-btn').disabled = true;
+    } else {
+      participants = parsed;
+      st.textContent = `${parsed.length} partecipanti caricati.`;
+      st.className = 'ok';
+      document.getElementById('start-btn').disabled = false;
+    }
+  };
+  reader.readAsText(file, 'UTF-8');
+});
+
+// Exclusion file listener
+document.getElementById('excl-file').addEventListener('change', function(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const lines = ev.target.result.trim().split('\n');
+    exclusions = new Set();
+    for (let line of lines) {
+      line = line.trim();
+      if (!line || line.startsWith('#')) continue;
+      // format: "HH:MM | Nome Cognome | Premio"  OR just "Nome Cognome"
+      const parts = line.split('|').map(p => p.trim());
+      const name = parts.length >= 2 ? parts[1] : parts[0];
+      if (name) exclusions.add(name.toLowerCase());
+    }
+    const st = document.getElementById('excl-status');
+    st.textContent = `${exclusions.size} nomi da escludere caricati.`;
+    st.className = 'ok';
+  };
+  reader.readAsText(file, 'UTF-8');
+});
+
+document.getElementById('start-btn').addEventListener('click', function() {
+  config.eventName   = document.getElementById('event-name').value || 'Evento';
+  config.prizeName   = document.getElementById('prize-name').value || 'Premio';
+  config.totalPrizes = parseInt(document.getElementById('total-prizes').value) || 60;
+  config.durationMin = parseInt(document.getElementById('duration-min').value) || 180;
+
+  if (participants.length < config.totalPrizes) {
+    const ok = confirm(`Attenzione: ${participants.length} partecipanti, ${config.totalPrizes} premi. Riduco a ${participants.length}?`);
+    if (!ok) return;
+    config.totalPrizes = participants.length;
+  }
+  // Unlock audio context on user gesture
+  getAudioCtx();
+  startApp();
+});
+
+// ============================================================
+// EXPORT WINNERS
+// ============================================================
+let winnersList = []; // { name, time }
+
+function exportWinners() {
+  if (winnersList.length === 0) { showToast('Nessun vincitore da esportare'); return; }
+  const date = new Date().toLocaleDateString('it-IT');
+  const lines = [`# Vincitori — ${config.eventName} — ${date}`, ''];
+  winnersList.forEach(w => lines.push(`${w.time} | ${w.name} | ${w.prize}`));
+  lines.push('');
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = `vincitori_${date.replace(/\//g,'-')}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById('btn-export').addEventListener('click', exportWinners);
+document.getElementById('btn-pause').addEventListener('click', function() {
+  if (state !== 'COUNTDOWN') return;
+  if (!isPaused) {
+    isPaused = true;
+    pausedRemaining = nextExtractionTime - Date.now();
+    clearInterval(countdownInterval);
+    this.textContent = '▶ Riprendi';
+    this.classList.add('paused');
+    showToast('Estrazione in pausa');
+  } else {
+    isPaused = false;
+    nextExtractionTime = Date.now() + pausedRemaining;
+    this.textContent = '⏸ Pausa';
+    this.classList.remove('paused');
+    showToast('Estrazione ripresa');
+    startCountdownInterval();
+  }
+});
+
+// ============================================================
+// START APP
+// ============================================================
+function startApp() {
+  // filter out previously-won participants
+  const filtered = exclusions.size > 0
+    ? participants.filter(n => !exclusions.has(n.toLowerCase()))
+    : [...participants];
+
+  if (exclusions.size > 0) {
+    const removed = participants.length - filtered.length;
+    if (removed > 0) showToast(`${removed} partecipanti esclusi da sessioni precedenti`);
+  }
+
+  pool = filtered;
+  shuffleArray(pool);
+
+  document.getElementById('setup-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+
+  document.getElementById('app-event-name').textContent = config.eventName;
+  document.getElementById('prize-tag').textContent = config.prizeName;
+  document.getElementById('winner-prize-label').textContent = config.prizeName;
+  document.getElementById('stat-participants').textContent = participants.length;
+  document.getElementById('stat-remaining').textContent = config.totalPrizes;
+  updateStats();
+
+  intervalSec = Math.floor((config.durationMin * 60) / config.totalPrizes);
+  scheduleNext();
+}
+
+// ============================================================
+// SCHEDULING
+// ============================================================
+function scheduleNext() {
+  if (assignedCount >= config.totalPrizes || pool.length === 0) { showDone(); return; }
+
+  state = 'COUNTDOWN';
+  isPaused = false;
+  ringCountdownActive = false;
+  lastRingSecShown = -1;
+  document.getElementById('btn-pause').textContent = '⏸ Pausa';
+  document.getElementById('btn-pause').classList.remove('paused');
+  document.getElementById('spotlight').classList.remove('active');
+
+  // show rings transition, then start the countdown
+  const label    = `Estrazione ${assignedCount + 1} di ${config.totalPrizes}`;
+  const subLabel = config.prizeName;
+
+  playRingsTransition(label, subLabel, () => {
+    showSection('countdown');
+    updateExtractionNumber();
+    animateProgress();
+
+    // reset ring countdown circles
+    for (let i = 1; i <= 5; i++) {
+      document.getElementById(`rc-${i}`).classList.remove('active','done');
+    }
+
+    nextExtractionTime = Date.now() + intervalSec * 1000;
+    startCountdownInterval();
+  });
+}
+
+function startCountdownInterval() {
+  if (countdownInterval) clearInterval(countdownInterval);
+  countdownInterval = setInterval(() => {
+    if (isPaused) return;
+    const rem = nextExtractionTime - Date.now();
+    if (rem <= 0) {
+      clearInterval(countdownInterval);
+      // hide ring countdown if visible
+      document.getElementById('ring-countdown').style.display = 'none';
+      document.getElementById('countdown-section').style.display = 'none';
+      triggerExtraction();
+    } else {
+      const secs = Math.ceil(rem / 1000);
+      if (secs <= 5 && secs >= 1) {
+        // switch to ring countdown
+        if (!ringCountdownActive) {
+          ringCountdownActive = true;
+          document.getElementById('countdown-section').style.display = 'none';
+          document.getElementById('ring-countdown').style.display = 'flex';
+        }
+        if (secs !== lastRingSecShown) {
+          lastRingSecShown = secs;
+          activateRing(secs);
+        }
+      } else {
+        renderCountdown(rem);
+      }
+    }
+  }, 80);
+}
+
+function activateRing(sec) {
+  // mark all rings > sec as done, current as active
+  for (let i = 5; i >= 1; i--) {
+    const el = document.getElementById(`rc-${i}`);
+    el.classList.remove('active','done');
+    if (i > sec) el.classList.add('done');
+    else if (i === sec) {
+      el.classList.add('active');
+      playRingBell(5 - sec); // different pitch per ring
+    }
+  }
+}
+
+function renderCountdown(ms) {
+  const mins = Math.floor(ms / 60000);
+  const secs = Math.floor((ms % 60000) / 1000);
+  const el = document.getElementById('countdown-display');
+  el.textContent = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+}
+
+function animateProgress() {
+  const bar = document.getElementById('progress-bar');
+  bar.style.transition = 'none';
+  bar.style.width = (assignedCount / config.totalPrizes * 100) + '%';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    bar.style.transition = `width ${intervalSec}s linear`;
+    bar.style.width = ((assignedCount + 1) / config.totalPrizes * 100) + '%';
+  }));
+}
+
+// ============================================================
+// EXTRACTION
+// ============================================================
+function triggerExtraction() {
+  if (pool.length === 0) { showDone(); return; }
+  state = 'DRAWING';
+  showSection('drawing');
+
+  const winner = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+  const reel = document.getElementById('name-reel');
+  reel.style.color = 'var(--snow)';
+
+  let tick = 0;
+  const maxTicks = 34;
+
+  function roll() {
+    const speed = tick < 10 ? 55 : tick < 20 ? 100 : tick < 28 ? 170 : 250;
+    tick++;
+    reel.textContent = participants[Math.floor(Math.random() * participants.length)];
+    if (tick % 3 === 0) playTick(400 + Math.random() * 200, 0.04);
+
+    if (tick >= maxTicks) {
+      reel.textContent = winner;
+      reel.style.color = 'var(--gold-light)';
+      currentWinner = winner;
+      setTimeout(() => showWinner(winner), 600);
+    } else {
+      setTimeout(roll, speed);
+    }
+  }
+  roll();
+}
+
+function showWinner(name) {
+  state = 'WINNER';
+  showSection('winner');
+  document.getElementById('winner-name').textContent = name;
+  document.getElementById('spotlight').classList.add('active');
+  playFanfare();
+  launchConfetti(65);
+}
+
+// ============================================================
+// ACTIONS
+// ============================================================
+document.getElementById('btn-present').addEventListener('click', function() {
+  if (state !== 'WINNER') return;
+  const time = new Date().toLocaleTimeString('it-IT', {hour:'2-digit', minute:'2-digit'});
+  assignedCount++;
+  winnersList.push({ name: currentWinner, time, prize: config.prizeName });
+  addWinnerRow(currentWinner, assignedCount, time);
+  updateStats();
+  showToast(`${currentWinner} — premio assegnato`);
+  document.getElementById('spotlight').classList.remove('active');
+  scheduleNext();
+});
+
+document.getElementById('btn-absent').addEventListener('click', function() {
+  if (state !== 'WINNER') return;
+  showToast(`${currentWinner} non presente — nuova estrazione`);
+  document.getElementById('spotlight').classList.remove('active');
+  setTimeout(() => triggerExtraction(), 500);
+});
+
+// ============================================================
+// UI HELPERS
+// ============================================================
+function showSection(name) {
+  document.getElementById('countdown-section').style.display = name === 'countdown' ? 'flex' : 'none';
+  document.getElementById('ring-countdown').style.display    = 'none';
+  document.getElementById('drawing-section').style.display   = name === 'drawing'   ? 'flex' : 'none';
+  document.getElementById('winner-section').style.display    = name === 'winner'    ? 'flex' : 'none';
+  document.getElementById('done-section').style.display      = name === 'done'      ? 'flex' : 'none';
+
+  if (name === 'winner') {
+    const el = document.getElementById('winner-name');
+    el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+  }
+}
+
+function updateStats() {
+  document.getElementById('stat-assigned').textContent  = assignedCount;
+  document.getElementById('stat-remaining').textContent = config.totalPrizes - assignedCount;
+  document.getElementById('winners-count').textContent  = assignedCount;
+}
+
+function updateExtractionNumber() {
+  document.getElementById('extraction-number').textContent =
+    `Estrazione ${assignedCount + 1} di ${config.totalPrizes}`;
+}
+
+function addWinnerRow(name, num, time) {
+  document.getElementById('log-empty').style.display = 'none';
+  const row = document.createElement('div');
+  row.className = 'winner-row';
+  row.innerHTML = `
+    <div class="winner-num">#${num}</div>
+    <div class="winner-info">
+      <div class="winner-row-name">${name}</div>
+      <div class="winner-row-time">${time}</div>
+    </div>`;
+  const list = document.getElementById('winners-list');
+  list.insertBefore(row, list.firstChild);
+}
+
+function showDone() {
+  state = 'DONE';
+  showSection('done');
+  document.getElementById('done-stats').textContent =
+    `${assignedCount} premi assegnati su ${config.totalPrizes} totali`;
+  launchConfetti(120);
+  playFanfare();
+  setTimeout(() => playFanfare(), 700);
+  // auto-export after 2s
+  setTimeout(() => exportWinners(), 2000);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ============================================================
+// CONFETTI (olympic rings)
+// ============================================================
+function launchConfetti(n) {
+  const ringColors = ['#0085C7','#F4C300','#1a1a1a','#DF0024','#009F6B'];
+  for (let i = 0; i < n; i++) {
+    setTimeout(() => {
+      const color = ringColors[Math.floor(Math.random() * ringColors.length)];
+      const size  = 10 + Math.random() * 18;
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.left        = Math.random() * 100 + 'vw';
+      el.style.width       = size + 'px';
+      el.style.height      = size + 'px';
+      el.style.border      = `${Math.max(2, size * 0.22)}px solid ${color}`;
+      el.style.animationDuration = (2.2 + Math.random() * 2.5) + 's';
+      el.style.animationDelay   = (Math.random() * 0.5) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 5500);
+    }, i * 22);
+  }
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260">
+  <defs>
+    <style>
+      /*
+        Olympic rings standard layout:
+        5 rings in a horizontal band.
+        Rings 1,3,5 on top row  (cy = 108)
+        Rings 2,4   on bottom row (cy = 148)
+        Each ring r=44, horizontal spacing 88px center-to-center
+        Starting cx = 60, so centers: 60, 148, 236, 324, 412  ... wait
+        Actually IOC layout: 5 rings equally spaced, alternating rows.
+        cx: 72, 160, 248, 336, 424
+        cy top: 108   bottom: 148
+        Rings 1(blue),3(black),5(green) → cy 108
+        Rings 2(yellow),4(red)          → cy 148
+        circumference = 2π×44 ≈ 276.46
+      */
+
+      .bg { fill: #020C1B; }
+
+      .ring {
+        fill: none;
+        stroke-width: 9;
+      }
+
+      /* Loop timing:
+         - period = 5.5s
+         - each ring starts drawing 0.45s after the previous
+         - draw takes 1.1s (0→276.5 dashoffset)
+         - hold drawn until ~75% of period
+         - fade out 85-95%
+         - invisible 95-100%, then loop
+         delays: r1=0s r2=0.45s r3=0.9s r4=1.35s r5=1.8s
+      */
+
+      .r1 { stroke: #0085C7; }
+      .r2 { stroke: #F4C300; }
+      .r3 { stroke: #999999; }
+      .r4 { stroke: #DF0024; }
+      .r5 { stroke: #009F6B; }
+
+      .ring {
+        stroke-dasharray: 276.46;
+        stroke-dashoffset: 276.46;
+      }
+
+      /* Individual animation per ring with staggered delay */
+      .r1 { animation: ringLoop 5.5s 0s    cubic-bezier(0.4,0,0.2,1) infinite; }
+      .r2 { animation: ringLoop 5.5s 0.45s cubic-bezier(0.4,0,0.2,1) infinite; }
+      .r3 { animation: ringLoop 5.5s 0.9s  cubic-bezier(0.4,0,0.2,1) infinite; }
+      .r4 { animation: ringLoop 5.5s 1.35s cubic-bezier(0.4,0,0.2,1) infinite; }
+      .r5 { animation: ringLoop 5.5s 1.8s  cubic-bezier(0.4,0,0.2,1) infinite; }
+
+      @keyframes ringLoop {
+        /*  0%     → start: invisible, dashoffset full */
+        0%   { stroke-dashoffset: 276.46; opacity: 0; }
+        /*  2%     → become visible, start drawing */
+        2%   { opacity: 1; }
+        /*  22%    → fully drawn (1.1s / 5.5s ≈ 20%) */
+        22%  { stroke-dashoffset: 0; opacity: 1; }
+        /*  72%    → hold fully drawn */
+        72%  { stroke-dashoffset: 0; opacity: 1; }
+        /*  88%    → fade out */
+        88%  { stroke-dashoffset: 0; opacity: 0; }
+        /*  90%    → reset dashoffset while invisible */
+        90%  { stroke-dashoffset: 276.46; opacity: 0; }
+        100% { stroke-dashoffset: 276.46; opacity: 0; }
+      }
+
+      /* Text animations */
+      .title {
+        font-family: 'Arial Black', 'Arial Bold', Arial, sans-serif;
+        font-size: 14px;
+        font-weight: 900;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        fill: #F5F8FF;
+        animation: textLoop 5.5s 1.9s ease infinite;
+      }
+
+      .subtitle {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 9px;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        fill: #5A7FA8;
+        animation: textLoop 5.5s 2.2s ease infinite;
+      }
+
+      @keyframes textLoop {
+        0%   { opacity: 0; }
+        10%  { opacity: 1; }
+        72%  { opacity: 1; }
+        88%  { opacity: 0; }
+        100% { opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <!-- Background with rounded corners -->
+  <rect class="bg" width="560" height="260" rx="14"/>
+
+  <!--
+    Olympic ring layout (standard IOC proportions):
+    5 circles, alternating top/bottom rows
+    cx centers: 96, 184, 272, 360, 448
+    cy top row (rings 1,3,5): 100
+    cy bottom row (rings 2,4): 140
+    r = 44
+  -->
+
+  <!-- Ring 1 — Blue, top left -->
+  <circle class="ring r1" cx="96"  cy="100" r="44"/>
+
+  <!-- Ring 2 — Yellow, bottom center-left -->
+  <circle class="ring r2" cx="184" cy="140" r="44"/>
+
+  <!-- Ring 3 — Grey (black), top center -->
+  <circle class="ring r3" cx="272" cy="100" r="44"/>
+
+  <!-- Ring 4 — Red, bottom center-right -->
+  <circle class="ring r4" cx="360" cy="140" r="44"/>
+
+  <!-- Ring 5 — Green, top right -->
+  <circle class="ring r5" cx="448" cy="100" r="44"/>
+
+  <!-- Title text -->
+  <text class="title"    x="280" y="210" text-anchor="middle">Volunteers Lottery</text>
+  <text class="subtitle" x="280" y="230" text-anchor="middle">Milano Cortina 2026 · Open Source</text>
+
+</svg>
